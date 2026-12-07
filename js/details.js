@@ -1,14 +1,9 @@
-/* =========================================================
-   details.js - Concert details + booking confirmation
-   ========================================================= */
-
 (function () {
   const session = requireAuth();
   if (!session) return;
 
-  const MAX_PER_BOOKING = 10; // max tickets one user can book at a time
+  const MAX_PER_BOOKING = 10;
 
-  /* ---------- Element references ---------- */
   const $ = (id) => document.getElementById(id);
 
   const detailsLayout = $("details-layout");
@@ -22,11 +17,9 @@
   let concert = null;
   let quantity = 1;
 
-  /* ---------- Navbar ---------- */
-  $("user-chip").textContent = "👤 " + session.username;
+  $("user-chip").textContent = session.username;
   $("logout-btn").addEventListener("click", logout);
 
-  /* ---------- Helpers ---------- */
   function isSoldOut() {
     return concert.availableTickets <= 0;
   }
@@ -39,9 +32,7 @@
     return Math.min(MAX_PER_BOOKING, concert.availableTickets);
   }
 
-  /* ---------- Render concert information ---------- */
   function renderInfo() {
-    $("concert-hero").textContent = concert.emoji || "🎵";
     $("concert-title").textContent = concert.artist;
     $("info-date").textContent = formatDate(concert.date);
     $("info-location").textContent = concert.location;
@@ -61,22 +52,21 @@
     }
   }
 
-  /* ---------- Render booking panel state ---------- */
   function renderBookingPanel() {
     if (isSoldOut()) {
-      showBlocked("🎟️ SOLD OUT — all tickets for this concert have been booked.");
+      showBlocked("SOLD OUT - all tickets for this concert have been booked.");
       countdownEl.classList.add("hidden");
       return;
     }
 
     if (isClosed()) {
-      showBlocked("⛔ Booking for this concert has closed.");
+      showBlocked("Booking for this concert has closed.");
+      countdownEl.classList.remove("hidden");
       countdownEl.className = "countdown closed";
-      countdownEl.textContent = "⛔ Booking closed";
+      countdownEl.textContent = "Booking closed";
       return;
     }
 
-    // Booking is open
     bookingOpen.classList.remove("hidden");
     bookingBlocked.classList.add("hidden");
     countdownEl.className = "countdown";
@@ -93,7 +83,6 @@
     $("blocked-message").textContent = message;
   }
 
-  /* ---------- Quantity selector ---------- */
   function updateQuantityUI() {
     $("qty-value").textContent = quantity;
     $("total-price").textContent = formatPrice(quantity * concert.price);
@@ -117,14 +106,12 @@
     }
   });
 
-  /* ---------- Countdown timer ---------- */
   function updateCountdown() {
     if (!concert || isSoldOut()) return;
 
     const diff = new Date(concert.bookingEnd) - new Date();
 
     if (diff <= 0) {
-      // Booking just closed while the user was on the page
       renderBookingPanel();
       return;
     }
@@ -137,12 +124,11 @@
     let text = "";
     if (days > 0) text += days + "d ";
     text += hours + "h " + mins + "m " + secs + "s";
-    countdownEl.textContent = "⏳ Booking closes in " + text;
+    countdownEl.textContent = "Booking closes in " + text;
   }
 
   setInterval(updateCountdown, 1000);
 
-  /* ---------- Confirm booking ---------- */
   confirmBtn.addEventListener("click", async () => {
     confirmBtn.disabled = true;
     confirmBtn.textContent = "Booking...";
@@ -154,11 +140,10 @@
 
     if (!result.ok) {
       showToast(result.message, "error");
-      await loadConcert(); // refresh in case tickets changed
+      await loadConcert();
       return;
     }
 
-    // Success
     const b = result.booking;
     $("success-text").textContent =
       "Your tickets for " + concert.artist + " are confirmed. Enjoy the show!";
@@ -168,14 +153,13 @@
     successModal.classList.remove("hidden");
 
     quantity = 1;
-    await loadConcert(); // refresh available tickets / sold-out state
+    await loadConcert();
   });
 
   $("close-success").addEventListener("click", () => {
     successModal.classList.add("hidden");
   });
 
-  /* ---------- Load concert from the URL id ---------- */
   async function loadConcert() {
     const id = new URLSearchParams(window.location.search).get("id");
     concert = id ? await DB.getConcert(id) : null;

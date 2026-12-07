@@ -61,31 +61,31 @@ function seedData() {
   if (!localStorage.getItem(DB_KEYS.concerts)) {
     writeJSON(DB_KEYS.concerts, [
       {
-        id: "c_1", emoji: "🎸", artist: "Arijit Singh Live",
+        id: "c_1", artist: "Arijit Singh Live",
         date: daysFromNow(20, 19, 30), location: "Balewadi Stadium, Pune",
         price: 2500, totalTickets: 200, availableTickets: 120,
         bookingEnd: daysFromNow(19, 23, 59),
       },
       {
-        id: "c_2", emoji: "🎤", artist: "Prateek Kuhad",
+        id: "c_2", artist: "Prateek Kuhad",
         date: daysFromNow(35, 20, 0), location: "Phoenix Marketcity, Pune",
         price: 1800, totalTickets: 150, availableTickets: 4,
         bookingEnd: daysFromNow(34, 23, 59),
       },
       {
-        id: "c_3", emoji: "🎧", artist: "Nucleya Bass Night",
+        id: "c_3", artist: "Nucleya Bass Night",
         date: daysFromNow(10, 21, 0), location: "Kalyani Nagar, Pune",
         price: 1500, totalTickets: 300, availableTickets: 0,
         bookingEnd: daysFromNow(9, 23, 59),
       },
       {
-        id: "c_4", emoji: "🥁", artist: "Coldplay Tribute Band",
+        id: "c_4", artist: "Coldplay Tribute Band",
         date: daysFromNow(5, 18, 30), location: "Shaniwar Wada Grounds, Pune",
         price: 999, totalTickets: 100, availableTickets: 60,
         bookingEnd: hoursFromNow(3), // closes soon - good for testing the countdown
       },
       {
-        id: "c_5", emoji: "🎹", artist: "A. R. Rahman Unplugged",
+        id: "c_5", artist: "A. R. Rahman Unplugged",
         date: daysFromNow(60, 19, 0), location: "Mahalaxmi Lawns, Pune",
         price: 3500, totalTickets: 250, availableTickets: 250,
         bookingEnd: daysFromNow(58, 23, 59),
@@ -136,7 +136,6 @@ const DB = {
     const concerts = await this.getConcerts();
     const concert = {
       id: generateId("c_"),
-      emoji: data.emoji || "🎵",
       artist: data.artist,
       date: data.date,
       location: data.location,
