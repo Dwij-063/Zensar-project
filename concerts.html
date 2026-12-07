@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concerts | LiveBeat</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div id="toast-container"></div>
+
+  <!-- ================= NAVBAR ================= -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="concerts.html" class="logo">🎶 LiveBeat</a>
+      <div class="nav-links">
+        <a href="concerts.html" class="active">Concerts</a>
+        <a href="#" id="my-bookings-link">My Bookings</a>
+        <a href="admin.html" id="admin-link" class="hidden">Admin Panel</a>
+        <span class="user-chip" id="user-chip"></span>
+        <button class="btn btn-outline btn-sm" id="logout-btn" type="button">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ================= MAIN ================= -->
+  <main class="container">
+    <header class="page-header">
+      <h1>Upcoming <span>Concerts</span></h1>
+      <p>Pick a show, grab your tickets, and enjoy the music.</p>
+    </header>
+
+    <!-- Search / Filter / Sort -->
+    <div class="toolbar">
+      <input
+        type="text"
+        id="search-input"
+        class="form-control"
+        placeholder="🔍 Search by artist or location..."
+      />
+      <select id="filter-select" class="form-control" style="max-width: 200px">
+        <option value="all">All concerts</option>
+        <option value="available">Tickets available</option>
+        <option value="soldout">Sold out</option>
+      </select>
+      <select id="sort-select" class="form-control" style="max-width: 220px">
+        <option value="date">Sort: Date (soonest)</option>
+        <option value="price-low">Sort: Price (low to high)</option>
+        <option value="price-high">Sort: Price (high to low)</option>
+      </select>
+    </div>
+
+    <!-- Concert cards are inserted here by concerts.js -->
+    <section class="concert-grid" id="concert-grid"></section>
+  </main>
+
+  <!-- ================= MY BOOKINGS MODAL ================= -->
+  <div class="modal-overlay hidden" id="bookings-modal">
+    <div class="modal" style="max-width: 640px">
+      <h2>🎟️ My Bookings</h2>
+      <div class="table-wrapper" id="bookings-content"></div>
+      <button class="btn btn-outline btn-block" id="close-bookings" type="button" style="margin-top: 18px">
+        Close
+      </button>
+    </div>
+  </div>
+
+  <footer class="footer">© 2026 LiveBeat Concerts. All rights reserved.</footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/concerts.js"></script>
+</body>
+</html>

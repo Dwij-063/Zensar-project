@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concert Details | LiveBeat</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div id="toast-container"></div>
+
+  <!-- ================= NAVBAR ================= -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="concerts.html" class="logo">🎶 LiveBeat</a>
+      <div class="nav-links">
+        <a href="concerts.html">← All Concerts</a>
+        <span class="user-chip" id="user-chip"></span>
+        <button class="btn btn-outline btn-sm" id="logout-btn" type="button">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- Shown if the concert id in the URL is invalid -->
+    <div class="empty-state hidden" id="not-found">
+      <div class="icon">😕</div>
+      <h2>Concert not found</h2>
+      <p>This concert may have been removed.</p>
+      <a href="concerts.html" class="btn" style="margin-top: 18px">Back to Concerts</a>
+    </div>
+
+    <!-- ================= DETAILS LAYOUT ================= -->
+    <div class="details-layout hidden" id="details-layout">
+
+      <!-- LEFT: concert information -->
+      <section>
+        <div class="details-hero" id="concert-hero">🎵</div>
+
+        <div class="panel">
+          <h2 id="concert-title">Artist</h2>
+
+          <div class="info-row">
+            <span class="label">📅 Date &amp; Time</span>
+            <span class="value" id="info-date"></span>
+          </div>
+          <div class="info-row">
+            <span class="label">📍 Location</span>
+            <span class="value" id="info-location"></span>
+          </div>
+          <div class="info-row">
+            <span class="label">💰 Ticket Price</span>
+            <span class="value" id="info-price"></span>
+          </div>
+          <div class="info-row">
+            <span class="label">🎫 Availability</span>
+            <span class="value" id="info-available"></span>
+          </div>
+          <div class="info-row">
+            <span class="label">⏰ Booking Ends</span>
+            <span class="value" id="info-closes"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- RIGHT: booking panel -->
+      <aside>
+        <div class="panel">
+          <h2>Book Your Tickets</h2>
+
+          <div class="countdown" id="countdown">⏳ Calculating...</div>
+
+          <!-- Shown when booking is possible -->
+          <div id="booking-open">
+            <p class="text-muted" style="margin-top: 14px">Select number of tickets</p>
+
+            <div class="qty-control">
+              <button type="button" id="qty-minus" aria-label="Decrease">−</button>
+              <span id="qty-value">1</span>
+              <button type="button" id="qty-plus" aria-label="Increase">+</button>
+            </div>
+            <div class="hint-text" id="qty-hint"></div>
+
+            <div class="total-row">
+              <span>Total</span>
+              <span id="total-price">₹0</span>
+            </div>
+
+            <button type="button" class="btn btn-block" id="confirm-btn">Confirm Booking</button>
+          </div>
+
+          <!-- Shown when sold out or booking closed -->
+          <div id="booking-blocked" class="hidden" style="margin-top: 16px">
+            <div class="alert alert-error" id="blocked-message"></div>
+            <a href="concerts.html" class="btn btn-outline btn-block">Browse Other Concerts</a>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ================= SUCCESS MODAL ================= -->
+  <div class="modal-overlay hidden" id="success-modal">
+    <div class="modal success-box">
+      <div class="success-icon">✓</div>
+      <h2>Booking Successful!</h2>
+      <p class="text-muted" id="success-text"></p>
+
+      <div style="margin: 20px 0; text-align: left">
+        <div class="info-row">
+          <span class="label">Booking ID</span>
+          <span class="value" id="success-id"></span>
+        </div>
+        <div class="info-row">
+          <span class="label">Tickets</span>
+          <span class="value" id="success-qty"></span>
+        </div>
+        <div class="info-row">
+          <span class="label">Total Paid</span>
+          <span class="value" id="success-total"></span>
+        </div>
+      </div>
+
+      <a href="concerts.html" class="btn btn-block">Back to Concerts</a>
+      <button type="button" class="btn btn-outline btn-block" id="close-success" style="margin-top: 10px">
+        Stay on this page
+      </button>
+    </div>
+  </div>
+
+  <footer class="footer">© 2026 LiveBeat Concerts. All rights reserved.</footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/details.js"></script>
+</body>
+</html>

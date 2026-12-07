@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel | LiveBeat</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div id="toast-container"></div>
+
+  <!-- ================= NAVBAR ================= -->
+  <nav class="navbar">
+    <div class="container">
+      <a href="admin.html" class="logo">🎶 LiveBeat Admin</a>
+      <div class="nav-links">
+        <a href="concerts.html">View Site</a>
+        <a href="admin.html" class="active">Manage Concerts</a>
+        <span class="user-chip" id="user-chip"></span>
+        <button class="btn btn-outline btn-sm" id="logout-btn" type="button">Logout</button>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <header class="page-header">
+      <h1>Manage <span>Concerts</span></h1>
+      <p>Add new concerts, edit details, or remove existing ones.</p>
+    </header>
+
+    <div class="admin-layout">
+
+      <!-- ================= ADD / EDIT FORM ================= -->
+      <section class="panel">
+        <h2 id="form-title">➕ Add New Concert</h2>
+
+        <form id="concert-form" novalidate>
+          <div class="form-group">
+            <label for="f-emoji">Banner Icon</label>
+            <select id="f-emoji" class="form-control">
+              <option value="🎸">🎸 Guitar</option>
+              <option value="🎤">🎤 Mic</option>
+              <option value="🎧">🎧 DJ</option>
+              <option value="🥁">🥁 Drums</option>
+              <option value="🎹">🎹 Piano</option>
+              <option value="🎻">🎻 Violin</option>
+              <option value="🎷">🎷 Sax</option>
+              <option value="🎵">🎵 Music</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="f-artist">Artist Name</label>
+            <input type="text" id="f-artist" class="form-control" placeholder="e.g. Diljit Dosanjh Live" />
+            <div class="error-text" id="f-artist-error"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="f-date">Concert Date &amp; Time</label>
+            <input type="datetime-local" id="f-date" class="form-control" />
+            <div class="error-text" id="f-date-error"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="f-location">Location</label>
+            <input type="text" id="f-location" class="form-control" placeholder="e.g. Balewadi Stadium, Pune" />
+            <div class="error-text" id="f-location-error"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="f-price">Ticket Price (₹)</label>
+            <input type="number" id="f-price" class="form-control" placeholder="e.g. 1500" min="1" />
+            <div class="error-text" id="f-price-error"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="f-tickets">Available Tickets</label>
+            <input type="number" id="f-tickets" class="form-control" placeholder="e.g. 200" min="0" />
+            <div class="error-text" id="f-tickets-error"></div>
+          </div>
+
+          <div class="form-group">
+            <label for="f-bookingEnd">Booking End Time</label>
+            <input type="datetime-local" id="f-bookingEnd" class="form-control" />
+            <div class="hint-text">Must be on or before the concert date.</div>
+            <div class="error-text" id="f-bookingEnd-error"></div>
+          </div>
+
+          <button type="submit" class="btn btn-block" id="submit-btn">Add Concert</button>
+          <button type="button" class="btn btn-outline btn-block hidden" id="cancel-edit-btn" style="margin-top: 10px">
+            Cancel Editing
+          </button>
+        </form>
+      </section>
+
+      <!-- ================= CONCERTS TABLE ================= -->
+      <section class="panel">
+        <h2>All Concerts <span class="badge badge-available" id="count-badge">0</span></h2>
+
+        <div class="table-wrapper">
+          <table>
+            <thead>
+              <tr>
+                <th>Artist</th>
+                <th>Date</th>
+                <th>Location</th>
+                <th>Price</th>
+                <th>Tickets</th>
+                <th>Booking Ends</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="concerts-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- ================= DELETE CONFIRMATION MODAL ================= -->
+  <div class="modal-overlay hidden" id="delete-modal">
+    <div class="modal text-center">
+      <h2>Delete Concert?</h2>
+      <p class="text-muted" id="delete-text" style="margin-bottom: 22px"></p>
+      <div class="action-group" style="justify-content: center">
+        <button type="button" class="btn btn-outline" id="cancel-delete">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirm-delete">Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <footer class="footer">© 2026 LiveBeat Concerts. All rights reserved.</footer>
+
+  <script src="js/storage.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
