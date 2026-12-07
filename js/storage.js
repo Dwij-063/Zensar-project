@@ -1,18 +1,14 @@
-/* =========================================================
-   storage.js - Data layer + common helpers
-   Uses localStorage for now. Every DB function is async so
-   it can be swapped for a real database (Firebase/MySQL API)
-   later without changing the pages that call it.
-   ========================================================= */
 
-const DB_KEYS = {
+
+const DB_KEYS = 
+{
   users: "lb_users",
   concerts: "lb_concerts",
   bookings: "lb_bookings",
   session: "lb_session",
 };
 
-/* ---------- Low-level helpers ---------- */
+
 function readJSON(key, fallback) {
   try {
     const raw = localStorage.getItem(key);

@@ -31,7 +31,7 @@
   let deleteId = null;
 
   /* ---------- Navbar ---------- */
-  $("user-chip").textContent = "🛡️ " + session.username;
+  $("user-chip").textContent = "" + session.username;
   $("logout-btn").addEventListener("click", logout);
 
   /* ---------- Error helpers ---------- */
@@ -109,7 +109,7 @@
     editingId = null;
     form.reset();
     clearErrors();
-    $("form-title").textContent = "➕ Add New Concert";
+    $("form-title").textContent = "Add New Concert";
     submitBtn.textContent = "Add Concert";
     cancelEditBtn.classList.add("hidden");
   }
@@ -120,7 +120,7 @@
 
     editingId = id;
     clearErrors();
-    $(FIELDS.emoji).value = c.emoji || "🎵";
+    $(FIELDS.emoji).value = c.emoji || "";
     $(FIELDS.artist).value = c.artist;
     $(FIELDS.date).value = c.date;
     $(FIELDS.location).value = c.location;
@@ -128,7 +128,7 @@
     $(FIELDS.availableTickets).value = c.availableTickets;
     $(FIELDS.bookingEnd).value = c.bookingEnd;
 
-    $("form-title").textContent = "✏️ Edit Concert";
+    $("form-title").textContent = "Edit Concert";
     submitBtn.textContent = "Save Changes";
     cancelEditBtn.classList.remove("hidden");
     form.scrollIntoView({ behavior: "smooth", block: "start" });

@@ -1,13 +1,7 @@
-/* =========================================================
-   concerts.js - Main concert listing page
-   ========================================================= */
-
 (function () {
-  // Only logged-in users can see this page
   const session = requireAuth();
   if (!session) return;
 
-  /* ---------- Element references ---------- */
   const grid = document.getElementById("concert-grid");
   const searchInput = document.getElementById("search-input");
   const filterSelect = document.getElementById("filter-select");
@@ -17,14 +11,12 @@
 
   let allConcerts = [];
 
-  /* ---------- Navbar setup ---------- */
-  document.getElementById("user-chip").textContent = "👤 " + session.username;
+  document.getElementById("user-chip").textContent = session.username;
   document.getElementById("logout-btn").addEventListener("click", logout);
   if (session.role === "admin") {
     document.getElementById("admin-link").classList.remove("hidden");
   }
 
-  /* ---------- Concert status helpers ---------- */
   function isSoldOut(c) {
     return c.availableTickets <= 0;
   }
@@ -33,12 +25,10 @@
     return new Date(c.bookingEnd) <= new Date();
   }
 
-  /* ---------- Build one concert card ---------- */
   function buildCard(c, index) {
     const soldOut = isSoldOut(c);
     const closed = !soldOut && isBookingClosed(c);
 
-    // Availability badge
     let badge;
     if (soldOut) {
       badge = '<span class="badge badge-sold">SOLD OUT</span>';
@@ -48,16 +38,14 @@
       badge = '<span class="badge badge-available">' + c.availableTickets + " available</span>";
     }
 
-    // Countdown (only while booking is still open)
     let countdown = "";
     if (!soldOut && !closed) {
       countdown =
-        '<div class="countdown" data-end="' + c.bookingEnd + '">⏳ Calculating...</div>';
+        '<div class="countdown" data-end="' + c.bookingEnd + '">Calculating...</div>';
     } else if (closed) {
-      countdown = '<div class="countdown closed">⛔ Booking closed</div>';
+      countdown = '<div class="countdown closed">Booking closed</div>';
     }
 
-    // Action: Book button OR SOLD OUT message OR closed message
     let action;
     if (soldOut) {
       action = '<span class="sold-out-label">SOLD OUT</span>';
@@ -73,11 +61,11 @@
     return (
       '<article class="concert-card' + (soldOut ? " sold-out" : "") +
       '" style="animation-delay:' + index * 0.07 + 's">' +
-        '<div class="concert-banner">' + escapeHTML(c.emoji || "🎵") + "</div>" +
+        '<div class="concert-banner"></div>' +
         '<div class="concert-body">' +
           "<h3>" + escapeHTML(c.artist) + "</h3>" +
-          '<div class="concert-meta">📅 ' + formatDate(c.date) + "</div>" +
-          '<div class="concert-meta">📍 ' + escapeHTML(c.location) + "</div>" +
+          '<div class="concert-meta">Date: ' + formatDate(c.date) + "</div>" +
+          '<div class="concert-meta">Location: ' + escapeHTML(c.location) + "</div>" +
           "<div>" + badge + "</div>" +
           countdown +
           '<div class="concert-footer">' +
@@ -89,7 +77,6 @@
     );
   }
 
-  /* ---------- Filter, sort and render ---------- */
   function render() {
     const query = searchInput.value.trim().toLowerCase();
     const filter = filterSelect.value;
@@ -113,7 +100,7 @@
 
     if (list.length === 0) {
       grid.innerHTML =
-        '<div class="empty-state"><div class="icon">🎭</div><h3>No concerts found</h3>' +
+        '<div class="empty-state"><h3>No concerts found</h3>' +
         "<p>Try a different search or filter.</p></div>";
       return;
     }
@@ -122,7 +109,6 @@
     updateCountdowns();
   }
 
-  /* ---------- Live countdown timers ---------- */
   function updateCountdowns() {
     let expired = false;
 
@@ -142,16 +128,14 @@
       let text = "";
       if (days > 0) text += days + "d ";
       text += hours + "h " + mins + "m " + secs + "s";
-      el.textContent = "⏳ Booking closes in " + text;
+      el.textContent = "Booking closes in " + text;
     });
 
-    // A timer hit zero: re-render so the card switches to "Booking Closed"
     if (expired) render();
   }
 
   setInterval(updateCountdowns, 1000);
 
-  /* ---------- Load concerts ---------- */
   async function loadConcerts() {
     allConcerts = await DB.getConcerts();
     render();
@@ -161,13 +145,12 @@
   filterSelect.addEventListener("change", render);
   sortSelect.addEventListener("change", render);
 
-  /* ---------- My Bookings modal ---------- */
   async function openBookings() {
     const bookings = await DB.getBookings(session.id);
 
     if (bookings.length === 0) {
       bookingsContent.innerHTML =
-        '<div class="empty-state" style="padding:30px 10px"><div class="icon">🎫</div>' +
+        '<div class="empty-state" style="padding:30px 10px">' +
         "<p>You haven't booked any tickets yet.</p></div>";
     } else {
       const rows = bookings
@@ -201,6 +184,5 @@
     if (e.target === bookingsModal) closeBookings();
   });
 
-  /* ---------- Start ---------- */
   loadConcerts();
 })();

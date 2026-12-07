@@ -4,19 +4,16 @@
 
 /* ---------- Variables ---------- */
 :root {
-  --bg: #0d0b1a;
+  --bg: #dcdbe3;
   --bg-soft: #16132b;
-  --card: #1c1838;
+  --card: #ebeaf3;
   --card-hover: #241f48;
   --border: #2e2959;
-  --text: #f1effa;
-  --text-muted: #a49fc7;
+  --text: #131314;
+  --text-muted: #202023;
   --primary: #8b5cf6;
   --primary-dark: #6d3fe0;
-  --accent: #ec4899;
-  --success: #22c55e;
   --danger: #ef4444;
-  --warning: #f59e0b;
   --radius: 14px;
   --shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
   --gradient: linear-gradient(135deg, var(--primary), var(--accent));
@@ -37,7 +34,7 @@ body {
   font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
   background: var(--bg);
   background-image:
-    radial-gradient(circle at 15% 10%, rgba(139, 92, 246, 0.18), transparent 40%),
+    radial-gradient(circle at 15% 10%, rgba(223, 219, 231, 0.18), transparent 40%),
     radial-gradient(circle at 85% 90%, rgba(236, 72, 153, 0.14), transparent 40%);
   background-attachment: fixed;
   color: var(--text);
@@ -83,7 +80,7 @@ img {
   position: sticky;
   top: 0;
   z-index: 100;
-  background: rgba(13, 11, 26, 0.85);
+  background: rgba(236, 235, 239, 0.85);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--border);
 }
@@ -142,7 +139,7 @@ img {
   font-size: 0.95rem;
   font-weight: 600;
   cursor: pointer;
-  color: #fff;
+  color:rgb(189, 184, 184)8;
   background: var(--gradient);
   transition: transform 0.15s, box-shadow 0.15s, opacity 0.15s;
   text-align: center;
@@ -150,7 +147,7 @@ img {
 
 .btn:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 20px rgba(139, 92, 246, 0.4);
+  box-shadow: 0 8px 20px rgba(171, 170, 173, 0.4);
   text-decoration: none;
 }
 
@@ -182,7 +179,7 @@ img {
 }
 
 .btn-danger:hover {
-  box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4);
+  box-shadow: 0 8px 20px rgba(207, 202, 202, 0.4);
 }
 
 .btn-success {
@@ -213,7 +210,7 @@ img {
   background: var(--bg-soft);
   border: 1px solid var(--border);
   border-radius: 10px;
-  color: var(--text);
+  color: #ffffff;
   font-size: 1rem;
   font-family: inherit;
   transition: border-color 0.2s, box-shadow 0.2s;
@@ -222,7 +219,7 @@ img {
 .form-control:focus {
   outline: none;
   border-color: var(--primary);
-  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.25);
+  box-shadow: 0 0 0 3px rgba(240, 237, 245, 0.25);
 }
 
 .form-control.invalid {
@@ -230,10 +227,11 @@ img {
 }
 
 .form-control::placeholder {
-  color: #6b668f;
+  color: #ffffff;
+  opacity: 1;
 }
 
-/* Calendar / clock icon visible on dark background */
+
 input[type="date"]::-webkit-calendar-picker-indicator,
 input[type="datetime-local"]::-webkit-calendar-picker-indicator {
   filter: invert(1);
@@ -467,19 +465,21 @@ input[type="datetime-local"]::-webkit-calendar-picker-indicator {
   background: rgba(239, 68, 68, 0.12);
 }
 
-/* ---------- Search / Filter Bar ---------- */
-.toolbar {
-  display: flex;
-  gap: 14px;
-  flex-wrap: wrap;
-  margin-bottom: 28px;
-}
-
+/* Search bar text */
 .toolbar .form-control {
-  flex: 1;
-  min-width: 200px;
+  color: #fff;
 }
 
+/* Placeholder text */
+.toolbar .form-control::placeholder {
+  color: #fff;
+  opacity: 1;
+}
+
+/* Dropdown text, if applicable */
+.toolbar select.form-control {
+  color: #fff;
+}
 /* ---------- Concert Details Page ---------- */
 .details-layout {
   display: grid;

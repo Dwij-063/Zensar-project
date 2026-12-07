@@ -1,27 +1,20 @@
-/* =========================================================
-   auth.js - Login & Registration logic (index.html)
-   ========================================================= */
-
 (function () {
-  // If the user is already logged in, skip the login page
+  function redirectByRole(user) {
+    window.location.href = user.role === "admin" ? "admin.html" : "concerts.html";
+  }
+
   const existing = DB.getSession();
   if (existing) {
     redirectByRole(existing);
     return;
   }
 
-  /* ---------- Element references ---------- */
   const tabLogin = document.getElementById("tab-login");
   const tabRegister = document.getElementById("tab-register");
   const loginForm = document.getElementById("login-form");
   const registerForm = document.getElementById("register-form");
   const loginAlert = document.getElementById("login-alert");
   const registerAlert = document.getElementById("register-alert");
-
-  /* ---------- Helpers ---------- */
-  function redirectByRole(user) {
-    window.location.href = user.role === "admin" ? "admin.html" : "concerts.html";
-  }
 
   function setError(inputId, message) {
     const input = document.getElementById(inputId);
@@ -45,7 +38,6 @@
     box.textContent = "";
   }
 
-  /* ---------- Tab switching ---------- */
   function switchTab(tab) {
     const isLogin = tab === "login";
     tabLogin.classList.toggle("active", isLogin);
@@ -69,8 +61,6 @@
     switchTab("login");
   });
 
-  /* ---------- Validation ---------- */
-  // Username: min 6 chars, at least one number, only letters/numbers/underscore
   function validateUsername(username) {
     if (username === "") return "Username is required.";
     if (username.length < 6) return "Username must be at least 6 characters long.";
@@ -87,7 +77,6 @@
     return "";
   }
 
-  /* ---------- Clear error while typing ---------- */
   document.querySelectorAll(".form-control").forEach((input) => {
     input.addEventListener("input", () => {
       const errorBox = document.getElementById(input.id + "-error");
@@ -96,7 +85,6 @@
     });
   });
 
-  /* ---------- REGISTER ---------- */
   registerForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     clearErrors(registerForm);
@@ -130,7 +118,6 @@
 
     if (!valid) return;
 
-    // Check if username already exists
     const existingUser = await DB.findUser(username);
     if (existingUser) {
       setError("reg-username", "This username is already taken.");
@@ -144,7 +131,6 @@
     showToast("Account created! Please log in.", "success");
   });
 
-  /* ---------- LOGIN ---------- */
   loginForm.addEventListener("submit", async (e) => {
     e.preventDefault();
     clearErrors(loginForm);

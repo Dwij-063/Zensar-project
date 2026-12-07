@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,7 +9,6 @@
 </head>
 <body>
 
-  <!-- Toast messages appear here -->
   <div id="toast-container"></div>
 
   <div class="auth-wrapper">
@@ -16,37 +16,25 @@
       <span class="logo">LiveBeat</span>
       <p class="subtitle">Book tickets to your favourite live concerts</p>
 
-      <!-- Tabs -->
       <div class="tabs">
         <button class="tab-btn active" id="tab-login" type="button">Login</button>
         <button class="tab-btn" id="tab-register" type="button">Register</button>
       </div>
 
-      <!-- ================= LOGIN FORM ================= -->
       <form id="login-form" novalidate>
         <div id="login-alert" class="alert alert-error hidden"></div>
 
         <div class="form-group">
           <label for="login-username">Username</label>
-          <input
-            type="text"
-            id="login-username"
-            class="form-control"
-            placeholder="Enter your username"
-            autocomplete="username"
-          />
+          <input type="text" id="login-username" class="form-control"
+            placeholder="Enter your username" autocomplete="username" />
           <div class="error-text" id="login-username-error"></div>
         </div>
 
         <div class="form-group">
           <label for="login-password">Password</label>
-          <input
-            type="password"
-            id="login-password"
-            class="form-control"
-            placeholder="Enter your password"
-            autocomplete="current-password"
-          />
+          <input type="password" id="login-password" class="form-control"
+            placeholder="Enter your password" autocomplete="current-password" />
           <div class="error-text" id="login-password-error"></div>
         </div>
 
@@ -58,45 +46,29 @@
         </p>
       </form>
 
-      <!-- ================= REGISTER FORM ================= -->
       <form id="register-form" class="hidden" novalidate>
         <div id="register-alert" class="alert alert-error hidden"></div>
 
         <div class="form-group">
           <label for="reg-username">Username</label>
-          <input
-            type="text"
-            id="reg-username"
-            class="form-control"
-            placeholder="e.g. dwij123"
-            autocomplete="username"
-          />
+          <input type="text" id="reg-username" class="form-control"
+            autocomplete="username" />
           <div class="hint-text">Minimum 6 characters, including at least one number.</div>
           <div class="error-text" id="reg-username-error"></div>
         </div>
 
         <div class="form-group">
           <label for="reg-password">Password</label>
-          <input
-            type="password"
-            id="reg-password"
-            class="form-control"
-            placeholder="Create a password"
-            autocomplete="new-password"
-          />
+          <input type="password" id="reg-password" class="form-control"
+            autocomplete="new-password" />
           <div class="hint-text">Minimum 6 characters.</div>
           <div class="error-text" id="reg-password-error"></div>
         </div>
 
         <div class="form-group">
           <label for="reg-confirm">Confirm Password</label>
-          <input
-            type="password"
-            id="reg-confirm"
-            class="form-control"
-            placeholder="Re-enter your password"
-            autocomplete="new-password"
-          />
+          <input type="password" id="reg-confirm" class="form-control"
+            autocomplete="new-password" />
           <div class="error-text" id="reg-confirm-error"></div>
         </div>
 
@@ -108,11 +80,12 @@
         </p>
       </form>
 
-      <p class="auth-footer">Admin? Log in with your admin credentials to manage concerts.</p>
+      <p class="auth-footer">
+        Admin? Log in with your admin credentials to manage concerts.
+      </p>
     </div>
   </div>
 
-  <!-- Scripts -->
   <script src="js/storage.js"></script>
   <script src="js/auth.js"></script>
 </body>
